@@ -1,26 +1,38 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import Magnetic from './Magnetic';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <nav id="navbar" className={scrolled ? 'scrolled' : ''}>
-      <a href="#home" className="logo">Bud<span>dy</span></a>
-
-      <ul className="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-
-      <a href="#contact" className="cta-btn font-space">Get a Quote</a>
-    </nav>
+    <motion.nav
+      className={`navbar ${scrolled ? 'scrolled' : ''}`}
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <div className="nav-content">
+        <a href="#home" className="logo">Bud<span>dy</span></a>
+        
+        <div className="nav-links font-space">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#testimonials">Client Stories</a>
+          <Magnetic>
+            <a href="#contact" className="btn-contact">Contact Us</a>
+          </Magnetic>
+        </div>
+      </div>
+    </motion.nav>
   );
 }

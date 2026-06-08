@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 
 function Counter({ target, suffix = '+' }) {
   const [count, setCount] = useState(0);
@@ -44,15 +45,17 @@ function Counter({ target, suffix = '+' }) {
 
 export default function Stats() {
   return (
-    <section id="stats" className="reveal">
-      <div className="stats-grid">
+    <motion.section
+      id="stats"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8 }}
+    >
+      <div className="stats-grid stats-grid-3">
         <div className="stat-item">
-          <Counter target={50} />
+          <Counter target={70} />
           <p className="font-space">Projects Delivered</p>
-        </div>
-        <div className="stat-item">
-          <Counter target={30} />
-          <p className="font-space">Happy Clients</p>
         </div>
         <div className="stat-item">
           <Counter target={2} suffix="" />
@@ -63,6 +66,6 @@ export default function Stats() {
           <p className="font-space">Client Satisfaction</p>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

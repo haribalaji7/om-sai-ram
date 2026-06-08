@@ -1,68 +1,80 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import CustomCursor from './components/CustomCursor';
 import ParticleCanvas from './components/ParticleCanvas';
+import IntroScreen from './components/IntroScreen';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Services from './components/Services';
+import Portfolio from './components/Portfolio';
+import Testimonials from './components/Testimonials';
 import Stats from './components/Stats';
 import Corporate from './components/Corporate';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import Lenis from '@studio-freight/lenis';
 
 export default function App() {
-  /* Scroll-reveal with Intersection Observer */
+  const [introComplete, setIntroComplete] = useState(false);
+
+  // Initialize Lenis smooth scroll
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
-    );
+    if (!introComplete) return;
 
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    const lenis = new Lenis({
+      duration: 0.9,
+      easing: (t) => 1 - Math.pow(1 - t, 4),
+      direction: 'vertical',
+      gestureDirection: 'vertical',
+      smooth: true,
+      mouseMultiplier: 0.8,
+      smoothTouch: false,
+      touchMultiplier: 2,
+      infinite: false,
+    });
 
-    return () => observer.disconnect();
-  }, []);
+    let frameId;
+    function raf(time) {
+      lenis.raf(time);
+      frameId = requestAnimationFrame(raf);
+    }
+    frameId = requestAnimationFrame(raf);
 
-  /* Re-observe after each render (new elements from components) */
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('active');
-            }
-          });
-        },
-        { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
-      );
+    // Call resize on mount and dynamic height updates
+    lenis.resize();
 
-      document.querySelectorAll('.reveal:not(.active)').forEach((el) =>
-        observer.observe(el)
-      );
+    return () => {
+      cancelAnimationFrame(frameId);
+      lenis.destroy();
+    };
+  }, [introComplete]);
 
-      return () => observer.disconnect();
-    }, 100);
-
-    return () => clearTimeout(timeout);
-  });
 
   return (
     <>
-      <ParticleCanvas />
-      <Navbar />
-      <Hero />
-      <About />
-      <Services />
-      <Stats />
-      <Corporate />
-      <Contact />
-      <Footer />
+      {!introComplete && <IntroScreen onComplete={() => setIntroComplete(true)} />}
+
+      {introComplete && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
+        >
+          <CustomCursor />
+          <ParticleCanvas />
+          <Navbar />
+          <Hero />
+          <About />
+          <Services />
+          <Portfolio />
+          <Testimonials />
+          <Stats />
+          <Corporate />
+          <Contact />
+          <Footer />
+        </motion.div>
+      )}
     </>
   );
 }

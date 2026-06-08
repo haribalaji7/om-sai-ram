@@ -1,77 +1,99 @@
-import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import Typewriter from 'typewriter-effect';
+import Hero3DText from './Hero3DText';
 
-const words = [
-  'Digital Experiences',
-  'Stunning Interfaces',
-  'Scalable Platforms',
-  'Brand Identities',
-];
+import Magnetic from './Magnetic';
+
+const words = ['Digital Experiences', 'Premium Products', 'Scalable Systems', 'Bold Brands'];
 
 export default function Hero() {
-  const [text, setText] = useState('');
-
-  useEffect(() => {
-    let wordIdx = 0;
-    let charIdx = 0;
-    let deleting = false;
-    let timeout;
-
-    function tick() {
-      const word = words[wordIdx];
-      if (deleting) {
-        charIdx--;
-        setText(word.substring(0, charIdx));
-      } else {
-        charIdx++;
-        setText(word.substring(0, charIdx));
-      }
-
-      let speed = deleting ? 40 : 100;
-
-      if (!deleting && charIdx === word.length) {
-        speed = 2500;
-        deleting = true;
-      } else if (deleting && charIdx === 0) {
-        deleting = false;
-        wordIdx = (wordIdx + 1) % words.length;
-        speed = 500;
-      }
-
-      timeout = setTimeout(tick, speed);
-    }
-
-    tick();
-    return () => clearTimeout(timeout);
-  }, []);
-
   return (
     <section id="home">
-      <div className="hero-content" style={{ position: 'relative', zIndex: 1 }}>
-        <div className="badge reveal font-space">
-          <div className="dot"></div>
-          Available for new projects
-        </div>
+      <Hero3DText />
+      {/* Ambient orbs */}
+      <div style={{
+        position: 'absolute', width: '800px', height: '800px',
+        background: 'radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 65%)',
+        top: '-200px', left: '50%', transform: 'translateX(-50%)',
+        borderRadius: '50%', filter: 'blur(80px)', pointerEvents: 'none'
+      }} />
 
-        <h1 className="hero-title reveal delay-1">
-          We Craft<br />
-          <span style={{ color: 'var(--accent)' }}>{text}</span>
-          <span className="cursor">|</span>
-        </h1>
+      <motion.div
+        className="badge font-space"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        <span className="dot" />
+        Premium Digital Agency · Est. 2024
+      </motion.div>
 
-        <p className="hero-subtitle font-space reveal delay-2">
-          A design & engineering agency that turns ambitious ideas into
-          polished digital products — thoughtfully crafted, pixel by pixel.
-        </p>
+      <motion.h1
+        className="hero-title"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.15 }}
+      >
+        We Build{' '}
+        <br />
+        <Typewriter
+          options={{
+            strings: words,
+            autoStart: true,
+            loop: true,
+            delay: 50,
+            deleteSpeed: 30,
+            wrapperClassName: 'gradient-text',
+            cursorClassName: 'cursor gradient-text'
+          }}
+        />
+      </motion.h1>
 
-        <div className="hero-btns reveal delay-3">
+      <motion.p
+        className="hero-subtitle font-space"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.3 }}
+      >
+        Buddy is a premium design & engineering studio. We craft digital products
+        that captivate users, convert clients, and scale beautifully.
+      </motion.p>
+
+      <motion.div
+        className="hero-btns"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.45 }}
+      >
+        <Magnetic>
           <a href="#contact" className="btn-primary font-space">
-            Start a Project <i className="fas fa-arrow-right" style={{marginLeft: '8px', fontSize: '0.85rem'}} />
+            Start a Project <i className="fas fa-arrow-right" style={{ marginLeft: 8 }} />
           </a>
-          <a href="#services" className="btn-secondary font-space">
-            Our Services
+        </Magnetic>
+        <Magnetic>
+          <a href="#work" className="btn-secondary font-space">
+            See Our Work
           </a>
-        </div>
-      </div>
+        </Magnetic>
+      </motion.div>
+
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2, duration: 0.8 }}
+        style={{
+          position: 'absolute', bottom: '40px', left: '50%',
+          transform: 'translateX(-50%)', display: 'flex',
+          flexDirection: 'column', alignItems: 'center', gap: '8px'
+        }}
+      >
+        <span className="font-space" style={{ fontSize: '0.7rem', letterSpacing: '3px', color: 'rgba(240,236,230,0.25)', textTransform: 'uppercase' }}>Scroll</span>
+        <div style={{
+          width: '1px', height: '48px',
+          background: 'linear-gradient(to bottom, rgba(59,130,246,0.5), transparent)'
+        }} />
+      </motion.div>
     </section>
   );
 }

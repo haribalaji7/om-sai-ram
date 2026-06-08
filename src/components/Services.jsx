@@ -1,62 +1,93 @@
+import { motion } from 'framer-motion';
+
 const services = [
   {
-    icon: 'fa-wand-magic-sparkles',
-    title: 'UI/UX Design',
-    desc: 'Clean wireframes, Figma prototypes, and design systems that prioritize usability and clarity.',
+    icon: 'fa-globe',
+    tag: 'Web',
+    title: 'Website Design & Dev',
+    desc: 'High-converting marketing sites, portfolios, and corporate pages built with pixel-perfect precision and blazing performance.',
   },
   {
-    icon: 'fa-code',
-    title: 'Web Development',
-    desc: 'Fast, responsive websites and web apps built with modern tools like React, Next.js, and Vite.',
+    icon: 'fa-laptop-code',
+    tag: 'Apps',
+    title: 'Web Application Dev',
+    desc: 'Complex SaaS platforms, dashboards, and portals — engineered for scale with intuitive UX that users actually love.',
   },
   {
     icon: 'fa-mobile-screen',
-    title: 'Mobile Apps',
-    desc: 'Cross-platform iOS and Android apps with smooth performance and intuitive interfaces.',
+    tag: 'Mobile',
+    title: 'Mobile App Development',
+    desc: 'Native and cross-platform mobile applications that delight users on both iOS and Android with smooth, responsive interfaces.',
   },
   {
-    icon: 'fa-chart-pie',
-    title: 'Digital Marketing',
-    desc: 'SEO, social media, and ad campaigns grounded in real data — not guesswork.',
+    icon: 'fa-palette',
+    tag: 'Branding',
+    title: 'Brand Identity Design',
+    desc: 'Logos, visual systems, and brand guidelines crafted to make your business look like the premium brand it deserves to be.',
   },
   {
-    icon: 'fa-server',
-    title: 'Backend Systems',
-    desc: 'Reliable APIs and databases designed to scale with your business.',
+    icon: 'fa-cart-shopping',
+    tag: 'E-Commerce',
+    title: 'E-Commerce Platforms',
+    desc: 'Stunning online stores with smooth checkout flows, inventory management, and conversion-optimised product pages.',
   },
   {
-    icon: 'fa-briefcase',
+    icon: 'fa-building-columns',
+    tag: 'Enterprise',
     title: 'Corporate Projects',
-    desc: 'End-to-end execution for complex projects — we integrate with your team seamlessly.',
+    desc: 'End-to-end digital solutions for large enterprises, handling complex workflows, security, and large-scale integrations.',
   },
 ];
 
 export default function Services() {
   return (
     <section id="services">
-      <div className="section-header reveal">
-        <span className="section-label font-space">Our Expertise</span>
-        <h2 className="section-title">
+      <div className="section-header">
+        <motion.span
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="section-label font-space"
+        >
           What We Do
-        </h2>
-        <p className="section-subtitle font-space">
-          Straightforward digital solutions — designed with care,
-          built with precision.
-        </p>
+        </motion.span>
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+          className="section-title"
+        >
+          Services Built for <span className="gradient-text">Results</span>
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+          className="section-subtitle font-space"
+        >
+          End-to-end digital services, from concept to code to launch — all under one premium roof.
+        </motion.p>
       </div>
 
       <div className="services-grid">
         {services.map((s, i) => (
-          <div
-            className={`service-card reveal delay-${(i % 3) + 1}`}
+          <motion.div
             key={s.title}
+            className="service-card"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.08, duration: 0.5 }}
           >
             <div className="service-icon">
               <i className={`fas ${s.icon}`} />
             </div>
+            <div className="portfolio-tag font-space">{s.tag}</div>
             <h3>{s.title}</h3>
             <p className="font-space">{s.desc}</p>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>

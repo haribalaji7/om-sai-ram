@@ -32,20 +32,20 @@ function AbstractGlassShape() {
         <torusKnotGeometry args={[1, 0.28, 100, 14]} />
         <MeshTransmissionMaterial
           backside
-          samples={1}
-          resolution={128}
-          thickness={0.5}
-          roughness={0.05}
+          samples={3}
+          resolution={256}
+          thickness={0.6}
+          roughness={0.08}
           transmission={1}
-          ior={1.5}
+          ior={1.4}
           chromaticAberration={0.06}
-          anisotropy={0.1}
-          distortion={0.1}
+          anisotropy={0.2}
+          distortion={0.12}
           distortionScale={0.3}
           temporalDistortion={0.05}
           clearcoat={1}
           clearcoatRoughness={0.1}
-          color="#3B82F6"
+          color="#ffffff"
         />
       </mesh>
     </Float>

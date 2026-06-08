@@ -113,21 +113,41 @@ export default function About() {
             ))}
           </div>
 
-          <div className="founder-card">
-            <div className="founder-avatar">L</div>
+          <div className="founder-card" style={{ alignItems: 'flex-start' }}>
+            <div className="founder-avatar" style={{ marginTop: '4px' }}>L</div>
             <div className="founder-info">
-              <h4>S G Lalith Prabu</h4>
-              <p>Design & Strategy</p>
-              <span className="font-space" style={{ color: 'var(--text-secondary)', fontSize: '0.82rem' }}>Founder</span>
+              <h4 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#fff', marginBottom: '4px' }}>S G Lalith Prabu</h4>
+              <p className="font-space" style={{
+                background: 'linear-gradient(135deg, #3B82F6, #06B6D4)',
+                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
+                fontSize: '0.75rem', fontWeight: 700,
+                textTransform: 'uppercase', letterSpacing: '2px',
+                marginBottom: '8px'
+              }}>
+                Co-Founder & Creative Director
+              </p>
+              <p className="font-space" style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: '1.6', margin: 0 }}>
+                High-end UI/UX designer and brand strategist. Specializes in building immersive visual systems, custom brand identities, and conversion-focused digital products for global clients.
+              </p>
             </div>
           </div>
 
-          <div className="founder-card">
-            <div className="founder-avatar">H</div>
+          <div className="founder-card" style={{ alignItems: 'flex-start' }}>
+            <div className="founder-avatar" style={{ marginTop: '4px' }}>H</div>
             <div className="founder-info">
-              <h4>V Hari Balaji</h4>
-              <p>Development & Architecture</p>
-              <span className="font-space" style={{ color: 'var(--text-secondary)', fontSize: '0.82rem' }}>Founder</span>
+              <h4 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#fff', marginBottom: '4px' }}>V Hari Balaji</h4>
+              <p className="font-space" style={{
+                background: 'linear-gradient(135deg, #3B82F6, #06B6D4)',
+                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
+                fontSize: '0.75rem', fontWeight: 700,
+                textTransform: 'uppercase', letterSpacing: '2px',
+                marginBottom: '8px'
+              }}>
+                Co-Founder & Technical Director
+              </p>
+              <p className="font-space" style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: '1.6', margin: 0 }}>
+                Full-stack systems architect and developer. Expert in building high-performance web applications, interactive WebGL animations, and secure cloud infrastructures.
+              </p>
             </div>
           </div>
         </motion.div>

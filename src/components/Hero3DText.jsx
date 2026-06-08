@@ -45,7 +45,7 @@ function AbstractGlassShape() {
           temporalDistortion={0.05}
           clearcoat={1}
           clearcoatRoughness={0.1}
-          color="#ffffff"
+          color="#3B82F6"
         />
       </mesh>
     </Float>

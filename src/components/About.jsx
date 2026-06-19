@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import Typewriter from 'typewriter-effect';
 
 export default function About() {
   return (
@@ -18,8 +19,23 @@ export default function About() {
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
           className="section-title"
+          style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}
         >
-          Built Different,<br />On <span className="gradient-text">Purpose</span>
+          <span>Built Different,</span>
+          <span>
+            On{' '}
+            <Typewriter
+              options={{
+                strings: ['Purpose', 'Impact', 'Scale', 'Precision'],
+                autoStart: true,
+                loop: true,
+                delay: 80,
+                deleteSpeed: 50,
+                wrapperClassName: 'gradient-text',
+                cursorClassName: 'cursor gradient-text'
+              }}
+            />
+          </span>
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -115,12 +131,12 @@ export default function About() {
 
           {/* Lalith — highlighted founder card */}
           <div className="founder-card" style={{ 
-            alignItems: 'flex-start',
+            alignItems: 'center',
             borderColor: 'rgba(59,130,246,0.35)',
             boxShadow: '0 0 40px rgba(59,130,246,0.08), 0 8px 32px rgba(0,0,0,0.3)',
             background: 'linear-gradient(135deg, rgba(59,130,246,0.06), rgba(255,255,255,0.03))'
           }}>
-            <div className="founder-avatar" style={{ marginTop: '4px' }}>L</div>
+            <div className="founder-avatar">L</div>
             <div className="founder-info">
               <h4 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#fff', marginBottom: '2px' }}>S G Lalith Prabu</h4>
               <p className="font-space" style={{
@@ -128,30 +144,24 @@ export default function About() {
                 WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
                 fontSize: '0.78rem', fontWeight: 600,
                 letterSpacing: '0.5px',
-                marginBottom: '8px'
+                margin: 0
               }}>
-                Founder · Full Stack Developer & Creative Strategist
-              </p>
-              <p className="font-space" style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: '1.6', margin: 0 }}>
-                Visionary full-stack developer, UI/UX designer, and brand architect. Leads end-to-end product development — from system architecture and frontend engineering to high-conversion design systems and brand identity. Delivers premium digital experiences for startups and enterprises worldwide.
+                Founder & Principal Architect
               </p>
             </div>
           </div>
 
-          <div className="founder-card" style={{ alignItems: 'flex-start' }}>
-            <div className="founder-avatar" style={{ marginTop: '4px' }}>H</div>
+          <div className="founder-card" style={{ alignItems: 'center' }}>
+            <div className="founder-avatar">H</div>
             <div className="founder-info">
               <h4 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#fff', marginBottom: '2px' }}>V Hari Balaji</h4>
               <p className="font-space" style={{
                 color: 'var(--accent)',
                 fontSize: '0.78rem', fontWeight: 600,
                 letterSpacing: '0.5px',
-                marginBottom: '8px'
+                margin: 0
               }}>
-                Founder · Development & Architecture
-              </p>
-              <p className="font-space" style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: '1.6', margin: 0 }}>
-                Full-stack systems architect and developer. Expert in building high-performance web applications, cloud infrastructure, and scalable backend systems.
+                Founder & Development Architect
               </p>
             </div>
           </div>

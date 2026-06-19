@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import Typewriter from 'typewriter-effect';
 
 const services = [
   {
@@ -57,8 +58,20 @@ export default function Services() {
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
           className="section-title"
+          style={{ display: 'flex', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}
         >
-          Services Built for <span className="gradient-text">Results</span>
+          Services Built for{' '}
+          <Typewriter
+            options={{
+              strings: ['Results', 'Growth', 'Scale', 'Performance'],
+              autoStart: true,
+              loop: true,
+              delay: 80,
+              deleteSpeed: 50,
+              wrapperClassName: 'gradient-text',
+              cursorClassName: 'cursor gradient-text'
+            }}
+          />
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}

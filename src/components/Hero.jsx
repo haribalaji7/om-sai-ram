@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import Typewriter from 'typewriter-effect';
-import Hero3DText from './Hero3DText';
 
 import Magnetic from './Magnetic';
 
@@ -9,14 +8,12 @@ const words = ['Digital Experiences', 'Premium Products', 'Scalable Systems', 'B
 export default function Hero() {
   return (
     <section id="home">
-      <Hero3DText />
-      {/* Ambient orbs */}
-      <div style={{
-        position: 'absolute', width: '800px', height: '800px',
-        background: 'radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 65%)',
-        top: '-200px', left: '50%', transform: 'translateX(-50%)',
-        borderRadius: '50%', filter: 'blur(80px)', pointerEvents: 'none'
-      }} />
+      {/* Background radial grid overlay */}
+      <div className="hero-grid" />
+
+      {/* Layered animated orbs */}
+      <div className="orb-1" />
+      <div className="orb-2" />
 
       <motion.div
         className="badge font-space"
@@ -25,7 +22,7 @@ export default function Hero() {
         transition={{ duration: 0.6 }}
       >
         <span className="dot" />
-        Premium Digital Agency · Est. 2024
+        Premium Digital Agency
       </motion.div>
 
       <motion.h1
@@ -71,10 +68,24 @@ export default function Hero() {
           </a>
         </Magnetic>
         <Magnetic>
-          <a href="#work" className="btn-secondary font-space">
-            See Our Work
+          <a href="#services" className="btn-secondary font-space">
+            Our Services
           </a>
         </Magnetic>
+      </motion.div>
+
+      {/* Modern capability tags */}
+      <motion.div
+        className="hero-tags font-space"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.6 }}
+      >
+        <div className="hero-tag">React / Node.js</div>
+        <div className="hero-tag">Next.js & Vite</div>
+        <div className="hero-tag">UI/UX Architecture</div>
+        <div className="hero-tag">Headless E-Commerce</div>
+        <div className="hero-tag">High-Performance Web Apps</div>
       </motion.div>
 
       {/* Scroll indicator */}

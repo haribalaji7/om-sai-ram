@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Typewriter from 'typewriter-effect';
 
 const testimonials = [
   { id: 1, name: 'Karthikeyan Ramasamy', role: 'CEO', company: 'ChennaiTech Solutions', city: 'Chennai', text: 'Buddy completely transformed our digital presence. Our client acquisition jumped 3x within 60 days of launching the new platform. Absolutely world-class team.', rating: 5, industry: 'Technology' },
@@ -33,28 +34,13 @@ const testimonials = [
 
 export default function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const intervalRef = useRef(null);
 
   useEffect(() => {
-    if (!isAutoPlaying) return;
-    intervalRef.current = setInterval(() => {
+    const interval = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % testimonials.length);
-    }, 5000);
-    return () => clearInterval(intervalRef.current);
-  }, [isAutoPlaying]);
-
-  const handlePrev = () => {
-    setIsAutoPlaying(false);
-    setActiveIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-    setTimeout(() => setIsAutoPlaying(true), 8000);
-  };
-
-  const handleNext = () => {
-    setIsAutoPlaying(false);
-    setActiveIndex((prev) => (prev + 1) % testimonials.length);
-    setTimeout(() => setIsAutoPlaying(true), 8000);
-  };
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
 
   const current = testimonials[activeIndex];
 
@@ -78,9 +64,20 @@ export default function Testimonials() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="section-title" style={{ color: '#fff' }}
+            className="section-title" style={{ color: '#fff', display: 'flex', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}
           >
-            Voices That <span className="gradient-text">Trust Us</span>
+            Voices That{' '}
+            <Typewriter
+              options={{
+                strings: ['Trust Us', 'Partner With Us', 'Grow With Us', 'Scale With Us'],
+                autoStart: true,
+                loop: true,
+                delay: 80,
+                deleteSpeed: 50,
+                wrapperClassName: 'gradient-text',
+                cursorClassName: 'cursor gradient-text'
+              }}
+            />
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -141,25 +138,6 @@ export default function Testimonials() {
                 </div>
               </motion.div>
             </AnimatePresence>
-          </div>
-
-          {/* Slider controls */}
-          <div className="testi-controls">
-            <button className="testi-ctrl-btn" onClick={handlePrev} aria-label="Previous Testimonial">
-              <i className="fas fa-chevron-left" />
-            </button>
-            <div className="testi-progress-line">
-              <div 
-                className="testi-progress-line-fill" 
-                style={{ 
-                  width: `${100 / testimonials.length}%`, 
-                  transform: `translateX(${activeIndex * 100}%)`,
-                }} 
-              />
-            </div>
-            <button className="testi-ctrl-btn" onClick={handleNext} aria-label="Next Testimonial">
-              <i className="fas fa-chevron-right" />
-            </button>
           </div>
         </div>
       </div>

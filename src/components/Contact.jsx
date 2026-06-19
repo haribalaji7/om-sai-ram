@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import Typewriter from 'typewriter-effect';
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -52,8 +53,20 @@ export default function Contact() {
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
           className="section-title"
+          style={{ display: 'flex', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}
         >
-          Ready to <span className="gradient-text">Start?</span>
+          Ready to{' '}
+          <Typewriter
+            options={{
+              strings: ['Start?', 'Build?', 'Scale?', 'Launch?'],
+              autoStart: true,
+              loop: true,
+              delay: 80,
+              deleteSpeed: 50,
+              wrapperClassName: 'gradient-text',
+              cursorClassName: 'cursor gradient-text'
+            }}
+          />
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}

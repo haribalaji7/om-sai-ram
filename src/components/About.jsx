@@ -108,11 +108,10 @@ export default function About() {
             padding: '32px',
             marginBottom: '18px',
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
             gap: '24px'
           }}>
             {[
-              { num: '70+', label: 'Projects Delivered' },
               { num: '100%', label: 'Client Satisfaction' },
               { num: '2', label: 'Expert Founders' },
               { num: '∞', label: 'Commitment' },

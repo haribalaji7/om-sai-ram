@@ -27,7 +27,7 @@ export default function Navbar() {
           <a href="#home">Home</a>
           <a href="#about">About</a>
           <a href="#services">Services</a>
-          <a href="#testimonials">Client Stories</a>
+          <a href="#corporate">Enterprise Ready</a>
           <Magnetic>
             <a href="#contact" className="btn-contact">Contact Us</a>
           </Magnetic>

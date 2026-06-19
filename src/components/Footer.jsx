@@ -5,7 +5,7 @@ export default function Footer() {
     { label: 'Home', href: '#home' },
     { label: 'About', href: '#about' },
     { label: 'Services', href: '#services' },
-    { label: 'Client Stories', href: '#testimonials' },
+    { label: 'Enterprise Ready', href: '#corporate' },
     { label: 'Contact', href: '#contact' },
   ];
 

@@ -52,11 +52,7 @@ export default function Stats() {
       viewport={{ once: true }}
       transition={{ duration: 0.8 }}
     >
-      <div className="stats-grid stats-grid-3">
-        <div className="stat-item">
-          <Counter target={70} />
-          <p className="font-space">Projects Delivered</p>
-        </div>
+      <div className="stats-grid stats-grid-2">
         <div className="stat-item">
           <Counter target={2} suffix="" />
           <p className="font-space">Founders</p>

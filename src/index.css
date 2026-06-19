@@ -434,9 +434,9 @@ nav.scrolled {
   gap: 40px; text-align: center;
   max-width: 1400px; margin: 0 auto;
 }
-.stats-grid.stats-grid-3 {
-  grid-template-columns: repeat(3, 1fr);
-  max-width: 900px;
+.stats-grid.stats-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 600px;
 }
 .stat-item h2 {
   font-size: 3.8rem; font-weight: 800; margin-bottom: 12px;
